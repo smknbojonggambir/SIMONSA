@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Pemantauan Siswa - SMK Negeri Bojonggambir</title>
+<title>SIMONSA - SMK Negeri Bojonggambir</title>
+<meta name="description" content="Pantau, Bina, dan Kembangkan Potensi Siswa.">
 <link rel="icon" id="ikonTab">
 <style>
 :root{--biru:#0f2a54;--biru2:#1d4580;--kuning:#f5b800;--bg:#f2f4f8;--garis:#dde2ec;--teks:#172033;--redup:#5d6880;--merah:#b3261e;--hijau:#19713c}
@@ -106,7 +107,8 @@ dialog[open]::backdrop{animation:pudar .3s}
 #login::before{width:360px;height:360px;left:-90px;top:-70px;background:radial-gradient(circle,#f5b80070,transparent 70%)}
 #login::after{width:460px;height:460px;right:-130px;bottom:-150px;background:radial-gradient(circle,#4d8be866,transparent 70%);animation-delay:-4s}
 #login form{max-width:400px;padding:32px;border-top:0;border-radius:22px;background:#fffffff5;box-shadow:0 30px 80px #0006;animation:muncul .7s var(--lentur)}
-#login h1{text-align:center} #login h1 small{font-size:.65em;color:var(--redup);font-weight:600}
+#login h1{text-align:center;font-size:2rem;letter-spacing:.06em;margin-bottom:4px}
+.slogan{margin:0;text-align:center;font-weight:600;color:var(--biru2)} .sekolah{margin:4px 0 20px;text-align:center;font-size:.85rem;color:var(--redup)}
 #login form>button{padding:12px;margin-top:6px}
 .lambang{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 14px;border-radius:20px;background:linear-gradient(135deg,#ffd24a,var(--kuning));color:var(--biru);font-weight:800;font-size:1.35rem;box-shadow:0 10px 26px #f5b80066;animation:apung 3s ease-in-out infinite alternate}
 #app{animation:pudar .5s}
@@ -142,7 +144,9 @@ main.masuk .bar i{animation:tumbuh .9s var(--lentur) .2s backwards}
 <div id="login">
  <form id="fLogin">
   <div class="lambang" id="lambang"><span aria-hidden="true">SMK</span></div>
-  <h1>Pemantauan Siswa<br><small>SMK Negeri Bojonggambir</small></h1>
+  <h1>SIMONSA</h1>
+  <p class="slogan">Pantau, Bina, dan Kembangkan Potensi Siswa.</p>
+  <p class="sekolah">SMK Negeri Bojonggambir</p>
   <label>Peran<select id="lPeran"><option value="admin">Admin Kesiswaan</option><option value="bk">Guru BK</option><option value="wali">Wali Kelas</option><option value="piket">Guru Piket</option></select></label>
   <label id="lKelasBox" hidden>Kelas<select id="lKelas"></select></label>
   <label>PIN<input id="lPin" type="password" inputmode="numeric" autocomplete="off" required></label>
@@ -390,7 +394,7 @@ const namaLink = id => `<a class="link" data-profil="${esc(id)}">${esc(siswa(id)
 function gambar() {
   const hak = HAK[user.peran];
   const dasar = halaman.split(':')[0];
-  $('#menu').innerHTML = `<div class="merek"><img class="logo-kecil" src="${LOGO}" alt="" onerror="this.remove()"><div>SMKN Bojonggambir<br><small>Kesiswaan</small></div></div>` +
+  $('#menu').innerHTML = `<div class="merek"><img class="logo-kecil" src="${LOGO}" alt="" onerror="this.remove()"><div>SIMONSA<br><small>SMKN Bojonggambir</small></div></div>` +
     hak.menu.map(m => `<button data-hal="${m}" class="${m===dasar?'on':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IKON[m]}"/></svg><span>${MENU[m]}</span></button>`).join('');
   $('#menu .on')?.scrollIntoView({block:'nearest', inline:'nearest'});
   $('#siapa').textContent = NAMA_PERAN[user.peran] + (user.kelas ? ' ' + user.kelas : '') + (DEMO ? ' (mode demo)' : '');
@@ -435,7 +439,7 @@ function halDash(el) {
   const bar = (rows, c='') => rows.map(([k,w,t]) => `<div class="bar ${c}"><span>${k}</span><span class="t"><i style="width:${w}%"></i></span><span>${t}</span></div>`).join('');
   const bina = user.peran !== 'piket';
   const nama = P.wakasek === WAKASEK ? `<a class="link" href="${WEB_WAKASEK}" target="_blank" rel="noopener noreferrer">${esc(WAKASEK)}</a>` : esc(P.wakasek);
-  el.innerHTML = `<h1>Dashboard</h1><p>Wakasek Kesiswaan: <b>${nama}</b></p><div class="grid">${kartu.map(([j,a,k])=>`<div class="kartu">${j}<div class="angka">${a}</div><small>${k||''}</small></div>`).join('')}</div>
+  el.innerHTML = `<h1>Dashboard</h1><p><i>Pantau, Bina, dan Kembangkan Potensi Siswa.</i><br>Wakasek Kesiswaan: <b>${nama}</b></p><div class="grid">${kartu.map(([j,a,k])=>`<div class="kartu">${j}<div class="angka">${a}</div><small>${k||''}</small></div>`).join('')}</div>
   <div class="dua"><div class="kartu"><h2>Kehadiran hari ini per kelas</h2>${bar(hadir)}</div><div class="kartu"><h2>Pelanggaran bulan ini per kelas</h2>${bar(pel,'k')}</div></div>
   <div class="kartu"><h2>Siswa perlu perhatian</h2><p><small>Poin tahun ajaran minimal ${P.batasPoin} atau alpa semester ini minimal ${P.batasAlpa}.</small></p>
   ${tabel(['Nama','Kelas','Poin','Alpa'].concat(bina?['Pembinaan']:[]), perhatian().map(x => {

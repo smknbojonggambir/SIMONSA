@@ -1,4 +1,6 @@
-# Sistem Pemantauan Siswa SMK Negeri Bojonggambir
+# SIMONSA - SMK Negeri Bojonggambir
+
+*Pantau, Bina, dan Kembangkan Potensi Siswa.*
 
 Dikelola Bidang Kesiswaan. Tampilan di **GitHub Pages**, data di **Google Sheets** melalui **Apps Script**.
 
@@ -17,7 +19,9 @@ Logo aplikasi diambil dari tautan pada konstanta `LOGO` di `index.html`, sehingg
 2. Buka **Ekstensi > Apps Script**.
 3. Hapus isi `Code.gs`, tempel seluruh isi `apps-script/Code.gs`, lalu simpan.
 4. Pilih fungsi **setup**, klik **Jalankan**, dan setujui izin akses.
-5. Buka **Log eksekusi**, catat **PIN Admin Kesiswaan** (8 angka).
+5. Buka **Log eksekusi**, catat **PIN Admin Kesiswaan** (8 angka) dan alamat database.
+
+Jika proyek dibuat langsung dari script.google.com (bukan dari menu Ekstensi di Sheets), `setup` otomatis membuat spreadsheet baru di Google Drive Anda.
 6. Klik **Deploy > Deployment baru > Aplikasi web**:
    - Jalankan sebagai: **Saya**
    - Yang memiliki akses: **Siapa saja**

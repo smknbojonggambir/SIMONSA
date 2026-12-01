@@ -1,8 +1,11 @@
 /**
  * Sistem Pemantauan Siswa SMK Negeri Bojonggambir - backend Apps Script.
- * Database: Google Sheets tempat skrip ini dipasang.
+ * Database: Google Sheets tempat skrip ini dipasang. Bila skrip berdiri sendiri,
+ * spreadsheet database dibuat otomatis saat setup().
  * Jalankan fungsi setup() satu kali, lalu deploy sebagai Aplikasi Web.
  */
+// Opsional: isi dengan ID spreadsheet yang sudah ada. Biasanya cukup dikosongkan.
+const ID_SPREADSHEET = '';
 const KELAS = ['X DKV 1','X DKV 2','X APHP','XI DKV 1','XI DKV 2','XI APHP','XII DKV 1','XII DKV 2','XII DKV 3','XII APHP'];
 const TABEL = {
   siswa:       ['id','nis','nisn','nama','jk','kelas','wali','hp','status','contoh'],
@@ -25,6 +28,7 @@ const TULIS = {
 
 /* ---------- Pemasangan (dijalankan dari editor) ---------- */
 function setup() {
+  Logger.log('Database: ' + ss_().getUrl());
   Object.keys(TABEL).forEach(sheet_);
   sheet_('pengaturan');
   const p = props_();
@@ -269,8 +273,19 @@ function cekMilik_(user, t, row) {
 
 /* ---------- Akses Sheets ---------- */
 function props_() { return PropertiesService.getScriptProperties(); }
+function ss_() {
+  if (ID_SPREADSHEET) return SpreadsheetApp.openById(ID_SPREADSHEET);
+  const aktif = SpreadsheetApp.getActiveSpreadsheet();
+  if (aktif) return aktif;
+  // Proyek Apps Script yang berdiri sendiri tidak punya spreadsheet aktif.
+  const id = props_().getProperty('ID_SPREADSHEET');
+  if (id) return SpreadsheetApp.openById(id);
+  const baru = SpreadsheetApp.create('Database Pemantauan Siswa SMKN Bojonggambir');
+  props_().setProperty('ID_SPREADSHEET', baru.getId());
+  return baru;
+}
 function sheet_(nama) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(nama);
   if (!sh) {
     sh = ss.insertSheet(nama);
